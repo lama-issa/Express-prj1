@@ -13,11 +13,9 @@ const resizeImage = async (
     `${filename}_${width}_${height}.jpg`,
   );
 
-
   if (fs.existsSync(outputPath)) {
     return outputPath;
   }
-
 
   if (!fs.existsSync(inputPath)) {
     throw new Error("Image not found");

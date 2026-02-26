@@ -10,4 +10,23 @@ describe("Test endpoint responses", () => {
     );
     expect(response.status).toBe(200);
   });
+
+  it("fails when width is missing", async () => {
+    const response = await request.get("/api/images?filename=fjord&height=200");
+    expect(response.status).toBe(400);
+  });
+
+  it("fails with invalid width", async () => {
+    const response = await request.get(
+      "/api/images?filename=fjord&width=tt&height=200",
+    );
+    expect(response.status).toBe(400);
+  });
+
+  it("fails when image does not existt", async () => {
+    const response = await request.get(
+      "/api/images?filename=bb&width=200&height=200",
+    );
+    expect(response.status).toBe(404);
+  });
 });

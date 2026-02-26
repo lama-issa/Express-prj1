@@ -6,6 +6,6 @@ var app = (0, express_1.default)();
 var port = 3000;
 app.use("/api/images", images_1.default);
 app.listen(port, function () {
-    console.log("Server running on http://localhost:".concat(port));
+  console.log("Server running on http://localhost:".concat(port));
 });
 exports.default = app;
