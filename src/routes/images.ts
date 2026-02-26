@@ -31,6 +31,7 @@ router.get("/", async (req: Request, res: Response): Promise<void> => {
 
     res.sendFile(path.resolve(outputPath));
   } catch (err) {
+    console.error("Error reading file:", err);
     res.status(404).send("Image processing failed");
   }
 });

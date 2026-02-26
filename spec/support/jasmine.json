@@ -1,5 +1,6 @@
 {
-  "spec_dir": "tests",
-  "spec_files": ["**/*.ts"],
-  "helpers": ["../node_modules/ts-node/register"]
+  "spec_dir": "build",
+  "spec_files": [
+    "**/*[sS]pec.js"
+  ]
 }
